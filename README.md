@@ -1,70 +1,260 @@
-# Getting Started with Create React App
+# ChildConnect - Missing Child Recovery Platform
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A Progressive Web App (PWA) built with React that helps communities find missing children. Report missing children, view cases, share alerts on WhatsApp, and contribute to reuniting families.
 
-## Available Scripts
+![ChildConnect Logo](public/logo192.png)
 
-In the project directory, you can run:
+## 🌟 Features
+
+- **Report Missing Children**: Secure form to report missing child cases with photos and details
+- **Gallery View**: Browse all missing child cases with search and filter capabilities
+- **Case Details**: Detailed view of each case with status tracking
+- **WhatsApp Sharing**: Share missing child alerts on WhatsApp in English or Kannada
+- **Dashboard**: Admin dashboard for managing cases, updating status, and priority
+- **Success Stories**: View reunification success stories
+- **Emergency Contacts**: Quick access to emergency helplines
+- **Progressive Web App**: Installable on mobile devices with offline support
+- **Responsive Design**: Optimized for all devices, including low-end smartphones
+- **Multi-language Support**: Share messages in English or Kannada
+
+## 🚀 Tech Stack
+
+### Frontend
+- **React 19.2.0** - UI library
+- **React Router DOM 7.9.5** - Routing and navigation
+- **Tailwind CSS 3.4.18** - Utility-first CSS framework
+- **Leaflet 1.9.4** - Interactive maps
+- **React Leaflet 5.0.0** - React components for Leaflet
+- **Chart.js 4.5.1** & **React Chart.js 2** - Data visualization
+
+### Backend & Database
+- **Supabase 2.78.0** - Backend as a Service (BaaS)
+  - PostgreSQL database
+  - Authentication
+  - Real-time subscriptions
+  - Storage for images
+
+### Build Tools
+- **React Scripts 5.0.1** - Build tooling
+- **PostCSS 8.5.6** - CSS processing
+- **Autoprefixer 10.4.21** - CSS vendor prefixing
+
+### PWA Support
+- Service Worker for offline functionality
+- Web App Manifest for installability
+- Offline page and caching strategies
+
+## 📋 Prerequisites
+
+- **Node.js** (v14 or higher recommended)
+- **npm** (v6 or higher) or **yarn**
+- **Supabase Account** (for backend services)
+
+## 🔧 Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/childconnect.git
+   cd childconnect
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Configure Supabase**
+   - Update `src/supabase/client.js` with your Supabase URL and anon key
+   - Or create a `.env` file:
+     ```env
+     REACT_APP_SUPABASE_URL=your_supabase_url
+     REACT_APP_SUPABASE_ANON_KEY=your_supabase_anon_key
+     ```
+
+4. **Start the development server**
+   ```bash
+   npm start
+   ```
+   The app will open at [http://localhost:3000](http://localhost:3000)
+
+## 📁 Project Structure
+
+```
+childconnect/
+├── public/
+│   ├── index.html          # Main HTML file
+│   ├── manifest.json       # PWA manifest
+│   ├── service-worker.js   # Service worker for offline support
+│   ├── offline.html        # Offline fallback page
+│   ├── logo192.png         # App icon (192x192)
+│   ├── logo512.png         # App icon (512x512)
+│   └── favicon.ico         # Favicon
+├── src/
+│   ├── components/         # Reusable components
+│   │   ├── Navbar.js       # Navigation bar
+│   │   ├── Card.js         # Case card component
+│   │   ├── DetailsModal.js # Case details modal
+│   │   └── OfflineIndicator.js # Offline status indicator
+│   ├── pages/              # Page components
+│   │   ├── Home.js         # Home page
+│   │   ├── Gallery.js      # Cases gallery
+│   │   ├── Dashboard.js    # Admin dashboard
+│   │   ├── Login.js        # Authentication
+│   │   ├── ReportMissing.js # Report missing child form
+│   │   ├── ReportFound.js  # Report found child form
+│   │   ├── CaseDetail.js   # Individual case details
+│   │   ├── About.js        # About page
+│   │   ├── EmergencyContacts.js # Emergency contacts
+│   │   └── SuccessStories.js # Success stories
+│   ├── supabase/
+│   │   └── client.js       # Supabase client configuration
+│   ├── App.js              # Main app component with routing
+│   ├── index.js            # Entry point
+│   └── index.css           # Global styles
+├── package.json            # Dependencies and scripts
+├── tailwind.config.js      # Tailwind CSS configuration
+└── postcss.config.js       # PostCSS configuration
+```
+
+## 🛠️ Available Scripts
 
 ### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Runs the app in development mode at [http://localhost:3000](http://localhost:3000)
+- Hot reloading enabled
+- ESLint warnings shown in console
 
 ### `npm run build`
+Builds the app for production to the `build` folder
+- Optimized and minified
+- Ready for deployment
+- Includes service worker for PWA
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### `npm test`
+Launches the test runner in interactive watch mode
 
 ### `npm run eject`
+**⚠️ One-way operation - cannot be undone!**
+Ejects from Create React App to get full control over build configuration
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 🔐 Environment Variables
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Create a `.env` file in the root directory:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```env
+REACT_APP_SUPABASE_URL=your_supabase_project_url
+REACT_APP_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+**Note**: The current implementation uses hardcoded values in `src/supabase/client.js`. Consider migrating to environment variables for production.
 
-## Learn More
+## 🗄️ Database Schema
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The app uses a Supabase PostgreSQL database with the following main table:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### `cases` table
+- `id` (uuid, primary key)
+- `name` (text)
+- `age` (integer)
+- `gender` (text)
+- `photo_url` (text)
+- `last_seen_location` (text)
+- `last_seen_date` (date)
+- `description` (text)
+- `guardian_contact` (text)
+- `status` (text) - 'missing', 'found', 'matched', 'closed'
+- `priority` (text) - 'low', 'medium', 'high'
+- `created_at` (timestamp)
+- `updated_at` (timestamp)
 
-### Code Splitting
+## 📱 PWA Features
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+- **Installable**: Add to home screen on mobile devices
+- **Offline Support**: Service worker caches app resources
+- **Offline Page**: Custom page shown when offline
+- **Network Detection**: Visual indicator for online/offline status
 
-### Analyzing the Bundle Size
+## 🔗 Key Dependencies
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+| Package | Version | Purpose |
+|---------|---------|---------|
+| react | ^19.2.0 | UI framework |
+| react-dom | ^19.2.0 | React DOM renderer |
+| react-router-dom | ^7.9.5 | Client-side routing |
+| @supabase/supabase-js | ^2.78.0 | Supabase client |
+| tailwindcss | ^3.4.18 | CSS framework |
+| leaflet | ^1.9.4 | Maps library |
+| react-leaflet | ^5.0.0 | React wrapper for Leaflet |
+| chart.js | ^4.5.1 | Charting library |
+| react-chartjs-2 | ^5.3.1 | React wrapper for Chart.js |
 
-### Making a Progressive Web App
+See `package.json` for the complete list of dependencies.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 🌐 Browser Support
 
-### Advanced Configuration
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+- Mobile browsers (iOS Safari, Chrome Mobile)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 🚀 Deployment
 
-### Deployment
+### Build for Production
+```bash
+npm run build
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Deploy Options
+- **Vercel**: Connect GitHub repo, auto-deploy on push
+- **Netlify**: Drag & drop `build` folder or connect repo
+- **GitHub Pages**: Use `gh-pages` package
+- **Supabase Hosting**: Use Supabase's hosting service
 
-### `npm run build` fails to minify
+### Environment Setup for Production
+Ensure environment variables are set in your hosting platform's dashboard.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## 🤝 Contributing
+
+Contributions are welcome! Please follow these steps:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📝 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 🙏 Acknowledgments
+
+- Supabase for backend infrastructure
+- React team for the amazing framework
+- All contributors and supporters of this project
+
+## 📞 Support
+
+For support, email support@childconnect.org or open an issue on GitHub.
+
+## 🔒 Security
+
+- Authentication handled by Supabase
+- Row Level Security (RLS) policies should be configured in Supabase
+- Sensitive keys should be kept in environment variables
+- Never commit `.env` files to version control
+
+## 📊 Roadmap
+
+- [ ] Multi-language support for entire app
+- [ ] Push notifications for new cases
+- [ ] Image recognition/matching system
+- [ ] SMS alert system
+- [ ] Admin role management
+- [ ] Analytics dashboard
+- [ ] Export case data
+- [ ] Integration with social media APIs
+
+---
+
+**Made with ❤️ for child safety**

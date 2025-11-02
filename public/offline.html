@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>Offline - ChildConnect</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: #080808;
+      color: #FFF2EF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .container {
+      max-width: 500px;
+      width: 100%;
+    }
+    
+    .icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+    }
+    
+    h1 {
+      font-size: 28px;
+      margin-bottom: 15px;
+      color: #F7A5A5;
+    }
+    
+    p {
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      color: #FFF2EF;
+      opacity: 0.9;
+    }
+    
+    .button {
+      background: #F7A5A5;
+      color: #080808;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    
+    .button:hover {
+      background: #FFDBB6;
+    }
+    
+    .status {
+      margin-top: 30px;
+      padding: 15px;
+      background: rgba(247, 165, 165, 0.1);
+      border: 1px solid rgba(247, 165, 165, 0.3);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="mb-4 flex justify-center">
+      <img src="/logo.png" alt="ChildConnect Logo" style="height: 64px; width: auto; object-fit: contain;" onerror="this.style.display='none'" />
+    </div>
+    <div class="icon">📡</div>
+    <h1>You're Offline</h1>
+    <p>It looks like you're not connected to the internet. Please check your connection and try again.</p>
+    <button class="button" onclick="window.location.reload()">Try Again</button>
+    <div class="status" id="status">
+      <strong>Status:</strong> <span id="connection-status">Checking connection...</span>
+    </div>
+  </div>
+
+  <script>
+    // Check connection status
+    function updateConnectionStatus() {
+      const statusEl = document.getElementById('connection-status');
+      if (navigator.onLine) {
+        statusEl.textContent = 'Connected';
+        statusEl.style.color = '#10b981';
+        setTimeout(() => {
+          window.location.reload();
+        }, 1000);
+      } else {
+        statusEl.textContent = 'Disconnected';
+        statusEl.style.color = '#ef4444';
+      }
+    }
+
+    // Listen for online/offline events
+    window.addEventListener('online', updateConnectionStatus);
+    window.addEventListener('offline', updateConnectionStatus);
+    
+    // Initial check
+    updateConnectionStatus();
+    
+    // Periodic check (every 5 seconds)
+    setInterval(updateConnectionStatus, 5000);
+  </script>
+</body>
+</html>
+

@@ -1,24 +1,36 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import OfflineIndicator from './components/OfflineIndicator';
+import Home from './pages/Home';
+import Gallery from './pages/Gallery';
+import Dashboard from './pages/Dashboard';
+import Login from './pages/Login';
+import ReportMissing from './pages/ReportMissing';
+import ReportFound from './pages/ReportFound';
+import CaseDetail from './pages/CaseDetail';
+import About from './pages/About';
+import EmergencyContacts from './pages/EmergencyContacts';
+import SuccessStories from './pages/SuccessStories';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Navbar />
+      <OfflineIndicator />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/gallery" element={<Gallery />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/report-missing" element={<ReportMissing />} />
+        <Route path="/report-found" element={<ReportFound />} />
+        <Route path="/case/:id" element={<CaseDetail />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/emergency-contacts" element={<EmergencyContacts />} />
+        <Route path="/success-stories" element={<SuccessStories />} />
+      </Routes>
+    </Router>
   );
 }
 

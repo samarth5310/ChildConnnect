@@ -1,13 +1,234 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import '~leaflet/dist/leaflet.css';
+
+/* Mobile Optimizations for Low-End Devices */
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* Prevent text size adjustment on iOS */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Smooth scrolling for better performance on low-end devices */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Optimize rendering for low-end devices */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* Reduce repaints */
+  transform: translateZ(0);
+  will-change: scroll-position;
+}
+
+/* Image optimization */
+img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  /* Lazy loading support */
+  loading: lazy;
+}
+
+/* Touch-friendly tap targets (minimum 44x44px) */
+button, a, input[type="button"], input[type="submit"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Prevent pull-to-refresh on mobile */
+body {
+  overscroll-behavior-y: contain;
+}
+
+/* Optimize canvas and animations */
+canvas, video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Performance optimization - use GPU acceleration sparingly */
+.gpu-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Prevent layout shifts */
+.aspect-ratio-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* Mobile-specific styles */
+@media (max-width: 768px) {
+  /* Reduce font sizes for better fit */
+  body {
+    font-size: 14px;
+  }
+  
+  /* Optimize touch interactions */
+  input, select, textarea {
+    font-size: 16px; /* Prevents iOS zoom */
+    touch-action: manipulation;
+  }
+  
+  /* Reduce shadow complexity for better performance */
+  .shadow-lg,
+  .shadow-xl,
+  .shadow-2xl {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+}
+
+body {
+  @apply bg-dark-blue text-light-pink;
+  /* Optimize background gradient for low-end devices */
+  background-image: radial-gradient(ellipse at 0% 64px, rgba(148, 0, 211, 0.25) 0%, rgba(255, 105, 180, 0.2) 15%, rgba(218, 112, 214, 0.15) 30%, rgba(138, 43, 226, 0.1) 45%, rgba(138, 43, 226, 0.05) 60%, transparent 85%, transparent 100%);
+  background-repeat: no-repeat;
+  background-position: 0% 64px;
+  background-size: 0% 0%; /* Start with no size for animation */
+  /* Disable animation on low-end devices */
+  animation: gradient-spread 2s ease-out forwards;
+}
+
+/* Disable animations on low-end devices or when user prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none;
+    background-size: 80vmax 60vmax;
+  }
+}
+
+/* For devices with limited resources, simplify background */
+@media (max-width: 768px) {
+  body {
+    /* Simpler gradient for mobile/low-end devices */
+    background-image: linear-gradient(to bottom, rgba(148, 0, 211, 0.1) 0%, transparent 50%);
+  }
+}
+
+@keyframes gradient-spread {
+  from {
+    background-size: 0% 0%;
+  }
+  to {
+    background-size: 80vmax 60vmax; /* Spreads more horizontally */
+  }
+}
+
+.marker-pin {
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 0;
+  background: #c30b0b;
+  position: absolute;
+  transform: rotate(-45deg);
+  left: 50%;
+  top: 50%;
+  margin: -15px 0 0 -15px;
+}
+.marker-pin::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  margin: 8px 0 0 8px;
+  background: #fff;
+  position: absolute;
+  border-radius: 50%;
+}
+
+.glowing-border-input:focus {
+  outline: none;
+  border-color: #F7A5A5; /* Pink accent color */
+  box-shadow: 0 0 10px rgba(247, 165, 165, 0.8);
+}
+
+.navbar-blur {
+  background-color: rgba(0, 0, 0, 0.8); /* Transparent Black */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Ensure navbar stays fixed at top when scrolling */
+nav.navbar-blur {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  width: 100%;
+}
+
+/* Navbar Logo Glow Effect */
+.navbar-logo-glow {
+  filter: drop-shadow(0 0 8px rgba(247, 165, 165, 0.8)) drop-shadow(0 0 16px rgba(247, 165, 165, 0.5));
+}
+
+.navbar-logo-image {
+  filter: drop-shadow(0 0 10px rgba(247, 165, 165, 0.9)) drop-shadow(0 0 20px rgba(247, 165, 165, 0.6)) drop-shadow(0 0 30px rgba(168, 85, 247, 0.4));
+  transition: filter 0.3s ease-in-out;
+}
+
+.navbar-logo-image:hover {
+  filter: drop-shadow(0 0 15px rgba(247, 165, 165, 1)) drop-shadow(0 0 25px rgba(247, 165, 165, 0.8)) drop-shadow(0 0 35px rgba(168, 85, 247, 0.6));
+}
+
+.navbar-logo-text {
+  text-shadow: 
+    0 0 10px rgba(247, 165, 165, 0.9),
+    0 0 20px rgba(247, 165, 165, 0.6),
+    0 0 30px rgba(168, 85, 247, 0.4),
+    0 0 40px rgba(247, 165, 165, 0.3);
+  transition: text-shadow 0.3s ease-in-out;
+}
+
+.navbar-logo-glow:hover .navbar-logo-text {
+  text-shadow: 
+    0 0 15px rgba(247, 165, 165, 1),
+    0 0 25px rgba(247, 165, 165, 0.8),
+    0 0 35px rgba(168, 85, 247, 0.6),
+    0 0 45px rgba(247, 165, 165, 0.5);
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 12px; /* Thick scrollbar */
+}
+
+::-webkit-scrollbar-track {
+  background: #080808; /* Match dark background */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #F7A5A5; /* Pink color for the thumb */
+  border-radius: 0px; /* Square theme */
+  border: 3px solid #080808; /* Border to match background */
+}
+
+/* For Firefox */
+html {
+  scrollbar-width: thin; /* auto | thin | none */
+  scrollbar-color: #F7A5A5 #080808; /* thumb color track color */
 }
