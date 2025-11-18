@@ -50,32 +50,94 @@ A Progressive Web App (PWA) built with React that helps communities find missing
 - **npm** (v6 or higher) or **yarn**
 - **Supabase Account** (for backend services)
 
-## 🔧 Installation
+## 🔧 Installation (Quick setup for another computer)
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/childconnect.git
-   cd childconnect
-   ```
+Follow these steps to prepare the project on a fresh machine (Windows PowerShell examples included).
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+1) Clone the repository
 
-3. **Configure Supabase**
-   - Update `src/supabase/client.js` with your Supabase URL and anon key
-   - Or create a `.env` file:
-     ```env
-     REACT_APP_SUPABASE_URL=your_supabase_url
-     REACT_APP_SUPABASE_ANON_KEY=your_supabase_anon_key
-     ```
+```powershell
+git clone https://github.com/<YOUR_USERNAME>/childconnect.git
+cd childconnect
+```
 
-4. **Start the development server**
-   ```bash
-   npm start
-   ```
-   The app will open at [http://localhost:3000](http://localhost:3000)
+2) Automated setup (recommended for Windows)
+
+Open PowerShell in the project root and run:
+
+```powershell
+.\setup-windows.ps1
+```
+
+This script runs `npm install`, and copies `.env.example` to `.env` if a `.env` file is not present. After the script completes you must edit `.env` and add your Supabase credentials.
+
+3) Manual setup (macOS / Linux or if you prefer manual control)
+
+```bash
+# install dependencies
+npm install
+
+# copy example env and edit values
+cp .env.example .env
+# open .env and replace placeholders with your Supabase project values
+```
+
+4) Environment variables
+
+- Fill these values in `.env` (or set them in your host environment):
+
+```env
+REACT_APP_SUPABASE_URL=https://your-project.supabase.co
+REACT_APP_SUPABASE_ANON_KEY=your-anon-key
+```
+
+Note: The repository previously contained hardcoded credentials in `src/supabase/client.js`. For a secure setup, either update `src/supabase/client.js` to read from these env vars, or replace the hardcoded values with your project keys. Example `src/supabase/client.js` using env vars:
+
+```javascript
+import { createClient } from '@supabase/supabase-js';
+
+const supabaseUrl = process.env.REACT_APP_SUPABASE_URL;
+const supabaseAnonKey = process.env.REACT_APP_SUPABASE_ANON_KEY;
+
+export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+```
+
+5) Start development server
+
+```bash
+npm start
+```
+
+6) Build for production
+
+```bash
+npm run build
+```
+
+7) Run tests
+
+```bash
+npm test
+```
+
+8) Push project to GitHub (if you want to create a remote and push)
+
+```powershell
+# create repo on GitHub (or create via GitHub website) and then:
+git remote add origin https://github.com/<YOUR_USERNAME>/childconnect.git
+git branch -M main
+git push -u origin main
+```
+
+If you prefer to use SSH replace the remote URL with the SSH URL.
+
+9) Troubleshooting
+
+- If you see PostCSS/Tailwind errors, ensure you're using the compatible Tailwind version (this repo uses Tailwind v3). Run `npm install` after any package changes.
+- If the app shows inconsistent data, check `public/index.html` preconnect links and `src/supabase/client.js` to make sure they point to the same Supabase project.
+- If you accidentally committed `.env` with secrets, rotate the keys in Supabase immediately and remove the file from git history.
+
+---
 
 ## 📁 Project Structure
 

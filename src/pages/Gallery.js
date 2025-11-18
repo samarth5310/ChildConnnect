@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { supabase } from '../supabase/client';
 import Card from '../components/Card';
 import DetailsModal from '../components/DetailsModal';
@@ -14,27 +14,7 @@ const Gallery = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 12; // Optimize for low-end devices - load fewer items at once
 
-  useEffect(() => {
-    fetchCases();
-
-    const subscription = supabase
-      .channel('public:cases')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'cases' }, () => {
-        fetchCases();
-      })
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(subscription);
-    };
-  }, [name, location, status, priority]);
-
-  // Reset to page 1 when filters change
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [name, location, status, priority]);
-
-  const fetchCases = async () => {
+  const fetchCases = useCallback(async () => {
     let query = supabase.from('cases').select('*');
 
     if (name) {
@@ -59,7 +39,22 @@ const Gallery = () => {
       // Reset to page 1 when filters change
       setCurrentPage(1);
     }
-  };
+  }, [name, location, status, priority]);
+
+  useEffect(() => {
+    fetchCases();
+
+    const subscription = supabase
+      .channel('public:cases')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'cases' }, () => {
+        fetchCases();
+      })
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(subscription);
+    };
+  }, [fetchCases]);
 
   const handleDetailsClick = (caseItem) => {
     setSelectedCase(caseItem);
@@ -73,13 +68,13 @@ const Gallery = () => {
 
   return (
     <div className="container mx-auto p-4 pt-16 min-h-screen flex flex-col">
-      <h1 className="text-4xl font-bold mb-4 text-white">Gallery</h1>
+      <h1 className="text-4xl font-bold mb-4 contrast-text">Gallery</h1>
 
       {/* Main content area: Cards */}
       <div className="flex flex-col md:flex-row gap-4 flex-grow">
         <div className="md:w-full">
           {cases.length === 0 ? (
-            <p className="text-white text-center py-8">No cases found.</p>
+            <p className="contrast-text text-center py-8">No cases found.</p>
           ) : (
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

@@ -62,7 +62,7 @@ const SuccessStories = () => {
     <div className="container mx-auto p-4 pt-16 min-h-screen">
       {/* Header Section */}
       <div className="text-center mb-12">
-        <h1 className="text-5xl font-bold mb-4 text-white">Success Stories</h1>
+        <h1 className="text-5xl font-bold mb-4 contrast-text">Success Stories</h1>
         <p className="text-2xl text-light-pink mb-4">Celebrating Every Child Brought Home</p>
         <div className="flex justify-center items-center gap-8 mt-8">
           <div className="bg-dark-blue border border-pink/30 rounded-lg p-6">

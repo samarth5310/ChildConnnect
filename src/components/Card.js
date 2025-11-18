@@ -6,7 +6,7 @@ const Card = ({ caseItem, onDetailsClick }) => {
     return null;
   }
 
-  const { id, name, photo_url, last_seen_location, last_seen_date, age, gender, status, priority } = caseItem;
+  const { name, photo_url, last_seen_location, last_seen_date, age, gender, status, priority } = caseItem;
 
   const handleDetailsClick = (e) => {
     e.preventDefault();
@@ -17,11 +17,11 @@ const Card = ({ caseItem, onDetailsClick }) => {
   };
 
   return (
-    <div className="bg-gradient-to-br from-dark-blue to-gray-800 border-2 border-pink/30 shadow-lg rounded-xl overflow-hidden hover:shadow-2xl hover:border-pink/60 transform hover:scale-102 transition-all duration-300 max-w-sm">
+    <div className="bg-gradient-to-br from-dark-blue to-gray-800 border-2 border-accent/30 shadow-lg rounded-xl overflow-hidden hover:shadow-2xl hover:border-accent/60 transform hover:scale-102 transition-all duration-300 max-w-sm">
       {/* ID Card Header */}
-      <div className="bg-pink/20 border-b-2 border-pink/30 p-3">
+      <div className="bg-accent/20 border-b-2 border-accent/30 p-3">
         <div className="flex items-center justify-between">
-          <div className="text-xs text-light-pink/70 uppercase tracking-wider font-semibold">
+          <div className="text-xs text-accent/70 uppercase tracking-wider font-semibold">
             Missing Child Report
           </div>
           <div className="flex items-center gap-2">
@@ -54,7 +54,7 @@ const Card = ({ caseItem, onDetailsClick }) => {
             <img 
               src={photo_url} 
               alt={name} 
-              className="w-20 h-20 rounded-lg object-cover border-2 border-pink/50 shadow-md"
+              className="w-20 h-20 rounded-lg object-cover border-2 border-accent/50 shadow-md"
               loading="lazy"
               decoding="async"
             />
@@ -62,8 +62,8 @@ const Card = ({ caseItem, onDetailsClick }) => {
 
           {/* Basic Info */}
           <div className="flex-grow min-w-0">
-            <h3 className="text-lg font-bold mb-1 text-pink truncate">{name || 'Unknown'}</h3>
-            <div className="space-y-1 text-xs text-light-pink">
+            <h3 className="text-lg font-bold mb-1 text-accent truncate">{name || 'Unknown'}</h3>
+            <div className="space-y-1 text-xs text-accent">
               {age && <p><span className="font-semibold">Age:</span> {age}</p>}
               {gender && <p><span className="font-semibold">Gender:</span> {gender}</p>}
               {last_seen_location && (
@@ -81,7 +81,7 @@ const Card = ({ caseItem, onDetailsClick }) => {
         {/* Details Button */}
         <button
           onClick={handleDetailsClick}
-          className="mt-4 w-full bg-pink/20 hover:bg-pink/30 text-pink font-semibold py-2 px-4 rounded-lg transition-colors duration-200 border border-pink/50 hover:border-pink/70"
+          className="mt-4 w-full bg-accent/20 hover:bg-accent/30 text-accent font-semibold py-2 px-4 rounded-lg transition-colors duration-200 border border-accent/50 hover:border-accent/70"
         >
           View Details
         </button>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { supabase } from '../supabase/client';
+import { useToast } from '../components/ToastProvider';
 
 
 
@@ -10,6 +11,7 @@ const CaseDetail = () => {
   const [status, setStatus] = useState('');
   const [priority, setPriority] = useState('');
   const [selectedLanguage, setSelectedLanguage] = useState('english');
+  const toast = useToast();
 
   useEffect(() => {
     const fetchCase = async () => {
@@ -39,9 +41,9 @@ const CaseDetail = () => {
       .eq('id', id);
 
     if (error) {
-      alert(error.message);
+      toast.push(error.message, { type: 'error' });
     } else {
-      alert('Status and priority updated successfully!');
+      toast.push('Status and priority updated.', { type: 'success' });
       // Refresh case data
       const { data } = await supabase
         .from('cases')
@@ -144,20 +146,20 @@ Let's unite and bring ${caseData.name || 'this child'} home safely. 🙏
     <div className="container mx-auto p-4 pt-16">
       <div className="mb-4">
         <div className="flex justify-between items-center mb-4">
-          <h1 className="text-4xl font-bold text-white">Case Details</h1>
+          <h1 className="text-4xl font-bold contrast-text">Case Details</h1>
         </div>
         {/* Language Selection and WhatsApp Share */}
         {caseData.status === 'missing' && (
-          <div className="bg-dark-blue border border-pink/30 rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="bg-dark-blue border border-accent/30 rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <label className="text-light-pink/70 text-sm font-medium">Select Language:</label>
+              <label className="text-accent/70 text-sm font-medium">Select Language:</label>
               <div className="flex gap-2">
                 <button
                   onClick={() => setSelectedLanguage('english')}
                   className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
                     selectedLanguage === 'english'
-                      ? 'bg-pink/30 text-white border border-pink/50'
-                      : 'bg-white/5 text-light-pink/60 border border-white/10 hover:bg-white/10'
+                      ? 'bg-accent/30 text-white border border-accent/50'
+                      : 'bg-white/5 text-accent/60 border border-white/10 hover:bg-white/10'
                   }`}
                 >
                   English
@@ -166,8 +168,8 @@ Let's unite and bring ${caseData.name || 'this child'} home safely. 🙏
                   onClick={() => setSelectedLanguage('kannada')}
                   className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
                     selectedLanguage === 'kannada'
-                      ? 'bg-pink/30 text-white border border-pink/50'
-                      : 'bg-white/5 text-light-pink/60 border border-white/10 hover:bg-white/10'
+                      ? 'bg-accent/30 text-white border border-accent/50'
+                      : 'bg-white/5 text-accent/60 border border-white/10 hover:bg-white/10'
                   }`}
                 >
                   ಕನ್ನಡ
@@ -221,7 +223,7 @@ Let's unite and bring ${caseData.name || 'this child'} home safely. 🙏
           </p>
           <form onSubmit={handleStatusUpdate} className="mt-4 bg-dark-blue p-4 rounded-lg shadow-lg space-y-3">
             <div>
-              <label className="block text-light-pink text-sm font-bold mb-2">Status</label>
+              <label className="block text-accent text-sm font-bold mb-2">Status</label>
               <select value={status} onChange={(e) => setStatus(e.target.value)} className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
                 <option value="missing">Missing</option>
                 <option value="found">Found</option>
@@ -232,14 +234,14 @@ Let's unite and bring ${caseData.name || 'this child'} home safely. 🙏
               </select>
             </div>
             <div>
-              <label className="block text-light-pink text-sm font-bold mb-2">Priority</label>
+              <label className="block text-accent text-sm font-bold mb-2">Priority</label>
               <select value={priority} onChange={(e) => setPriority(e.target.value)} className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
                 <option value="high">High Priority</option>
                 <option value="medium">Medium Priority</option>
                 <option value="low">Low Priority</option>
               </select>
             </div>
-            <button type="submit" className="bg-pink text-dark-blue font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline hover:bg-peach w-full">Update Status & Priority</button>
+            <button type="submit" className="bg-accent text-dark-blue font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline hover:bg-accent w-full">Update Status & Priority</button>
           </form>
         </div>
       </div>

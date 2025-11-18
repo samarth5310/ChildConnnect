@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
@@ -7,34 +7,23 @@
     
     <!-- Mobile Optimization -->
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="ChildConnect" />
     
-    <!-- PWA Theme Colors -->
+    <!-- Theme Colors -->
     <meta name="theme-color" content="#080808" />
-    <meta name="msapplication-TileColor" content="#080808" />
-    <meta name="msapplication-navbutton-color" content="#080808" />
     
     <!-- App Description -->
     <meta
       name="description"
-      content="ChildConnect - Help find missing children. Report missing children, view cases, and contribute to reuniting families. Works offline."
+      content="ChildConnect - Help find missing children. Report missing children, view cases, and contribute to reuniting families."
     />
     <meta name="keywords" content="missing children, child safety, report missing, find children, child recovery" />
     
-    <!-- Apple Touch Icons -->
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <link rel="apple-touch-icon" sizes="192x192" href="%PUBLIC_URL%/logo192.png" />
-    <link rel="apple-touch-icon" sizes="512x512" href="%PUBLIC_URL%/logo512.png" />
-    
-    <!-- Manifest -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <!-- Favicon -->
+    <link rel="icon" sizes="192x192" href="%PUBLIC_URL%/logo192.png" />
     
     <!-- Preconnect for Performance -->
-    <link rel="preconnect" href="https://ybzvpgclqatwixzsahdu.supabase.co" />
-    <link rel="dns-prefetch" href="https://ybzvpgclqatwixzsahdu.supabase.co" />
+    <link rel="preconnect" href="https://sfldonzjgyitlygzcdvq.supabase.co" />
+    <link rel="dns-prefetch" href="https://sfldonzjgyitlygzcdvq.supabase.co" />
     
     <!-- Disable automatic detection of phone numbers -->
     <meta name="format-detection" content="telephone=no" />
@@ -62,48 +51,6 @@
     </noscript>
     <div id="root"></div>
     
-    <!-- Service Worker Registration -->
-    <script>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('%PUBLIC_URL%/service-worker.js')
-            .then((registration) => {
-              console.log('SW registered: ', registration);
-              
-              // Update found - notify user
-              registration.addEventListener('updatefound', () => {
-                const newWorker = registration.installing;
-                newWorker.addEventListener('statechange', () => {
-                  if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                    // New service worker available
-                    if (confirm('New version available! Reload to update?')) {
-                      window.location.reload();
-                    }
-                  }
-                });
-              });
-            })
-            .catch((registrationError) => {
-              console.log('SW registration failed: ', registrationError);
-            });
-        });
-      }
-      
-      // Handle online/offline events
-      window.addEventListener('online', () => {
-        console.log('Online');
-        if (document.body) {
-          const toast = document.createElement('div');
-          toast.textContent = 'Back online!';
-          toast.style.cssText = 'position: fixed; top: 80px; left: 50%; transform: translateX(-50%); background: #10b981; color: white; padding: 12px 24px; border-radius: 8px; z-index: 10000; box-shadow: 0 4px 6px rgba(0,0,0,0.3);';
-          document.body.appendChild(toast);
-          setTimeout(() => toast.remove(), 3000);
-        }
-      });
-      
-      window.addEventListener('offline', () => {
-        console.log('Offline');
-      });
-    </script>
+
   </body>
 </html>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import Navbar from './components/Navbar';
-import OfflineIndicator from './components/OfflineIndicator';
+import { ToastProvider } from './components/ToastProvider';
 import Home from './pages/Home';
 import Gallery from './pages/Gallery';
 import Dashboard from './pages/Dashboard';
@@ -12,24 +12,27 @@ import CaseDetail from './pages/CaseDetail';
 import About from './pages/About';
 import EmergencyContacts from './pages/EmergencyContacts';
 import SuccessStories from './pages/SuccessStories';
+import Profile from './pages/Profile';
 
 function App() {
   return (
     <Router>
-      <Navbar />
-      <OfflineIndicator />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/gallery" element={<Gallery />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/report-missing" element={<ReportMissing />} />
-        <Route path="/report-found" element={<ReportFound />} />
-        <Route path="/case/:id" element={<CaseDetail />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/emergency-contacts" element={<EmergencyContacts />} />
-        <Route path="/success-stories" element={<SuccessStories />} />
-      </Routes>
+      <ToastProvider>
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/report-missing" element={<ReportMissing />} />
+          <Route path="/report-found" element={<ReportFound />} />
+          <Route path="/case/:id" element={<CaseDetail />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/emergency-contacts" element={<EmergencyContacts />} />
+          <Route path="/success-stories" element={<SuccessStories />} />
+          <Route path="/profile" element={<Profile />} />
+        </Routes>
+      </ToastProvider>
     </Router>
   );
 }

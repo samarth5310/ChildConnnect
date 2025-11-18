@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../supabase/client';
+import { useToast } from '../components/ToastProvider';
+import { validateFoundReport } from '../utils/validation';
 
 const ReportFound = () => {
   const [photo, setPhoto] = useState(null);
@@ -13,8 +15,10 @@ const ReportFound = () => {
   const [session, setSession] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
   const navigate = useNavigate();
+  const toast = useToast();
 
   // Check authentication status
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     const checkAuth = async () => {
       const { data: { session } } = await supabase.auth.getSession();
@@ -38,6 +42,7 @@ const ReportFound = () => {
     });
 
     return () => subscription.unsubscribe();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [navigate]);
 
   // Fetch missing children from database
@@ -59,40 +64,53 @@ const ReportFound = () => {
     fetchMissingChildren();
   }, []);
 
+  const [formErrors, setFormErrors] = useState({});
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     // Check authentication before submission
     const { data: { session: currentSession } } = await supabase.auth.getSession();
     if (!currentSession) {
-      alert('Please login to submit a found child report.');
+      toast.push('Please login to submit a found child report.', { type: 'error' });
       navigate('/login?redirect=/report-found&message=Please login to submit a found child report');
       return;
     }
 
     setLoading(true);
 
-    if (!photo) {
-      alert('Please upload a photo.');
+    const validationErrors = validateFoundReport({
+      photo,
+      currentLocation,
+      description,
+      reporterContact,
+    });
+    setFormErrors(validationErrors);
+    if (Object.keys(validationErrors).length) {
       setLoading(false);
       return;
     }
 
     try {
-      const fileName = `${Date.now()}-${photo.name}`;
-      const { data: uploadData, error: uploadError } = await supabase.storage
-        .from('case-photos')
-        .upload(fileName, photo);
+      let publicUrl = null;
+      if (photo) {
+        const fileName = `${Date.now()}-${photo.name}`;
+        const { error: uploadError } = await supabase.storage
+          .from('case-photos')
+          .upload(fileName, photo);
 
-      if (uploadError) {
-        alert(uploadError.message);
-        setLoading(false);
-        return;
+        if (uploadError) {
+          toast.push(uploadError.message, { type: 'error' });
+          setLoading(false);
+          return;
+        }
+
+        const { data } = supabase.storage.from('case-photos').getPublicUrl(fileName);
+        publicUrl = data.publicUrl;
       }
 
-      const { data: { publicUrl } } = supabase.storage.from('case-photos').getPublicUrl(fileName);
-
       // If a missing child is selected, update their existing case
+      const userId = currentSession.user.id;
       if (selectedMissingChildId) {
         const { error: updateError } = await supabase
           .from('cases')
@@ -102,21 +120,23 @@ const ReportFound = () => {
             description,
             guardian_contact: reporterContact,
             status: 'found',
+            user_id: userId,
           })
           .eq('id', selectedMissingChildId);
 
         if (updateError) {
-          alert(updateError.message);
+          toast.push(updateError.message, { type: 'error' });
           setLoading(false);
           return;
         } else {
-          alert('Found child report submitted successfully! The case has been updated.');
+          toast.push('Found child report submitted successfully! Case updated.', { type: 'success' });
           navigate('/gallery');
         }
       } else {
         // If no missing child selected, create a new found case
         const { error: insertError } = await supabase.from('cases').insert([
           {
+            user_id: userId,
             photo_url: publicUrl,
             last_seen_location: currentLocation,
             description,
@@ -126,16 +146,16 @@ const ReportFound = () => {
         ]);
 
         if (insertError) {
-          alert(insertError.message);
+          toast.push(insertError.message, { type: 'error' });
           setLoading(false);
           return;
         } else {
-          alert('Found child report submitted successfully!');
+          toast.push('Found child report submitted successfully!', { type: 'success' });
           navigate('/gallery');
         }
       }
     } catch (error) {
-      alert('An error occurred: ' + error.message);
+      toast.push('Error: ' + error.message, { type: 'error' });
       setLoading(false);
     }
   };
@@ -144,7 +164,7 @@ const ReportFound = () => {
   if (authLoading) {
     return (
       <div className="min-h-screen p-4 pt-16 overflow-y-auto flex items-center justify-center">
-        <p className="text-light-pink text-xl">Loading...</p>
+        <p className="text-accent text-xl">Loading...</p>
       </div>
     );
   }
@@ -157,12 +177,12 @@ const ReportFound = () => {
   return (
     <div className="min-h-screen p-4 pt-16 overflow-y-auto">
       <div className="mx-auto w-full max-w-lg shadow-lg rounded-lg px-8 pt-6 pb-8 mb-4 border border-gray-700">
-        <h1 className="text-4xl font-bold mb-4 text-pink text-center">Report a Found Child</h1>
+        <h1 className="text-4xl font-bold mb-4 text-accent text-center">Report a Found Child</h1>
         <form onSubmit={handleSubmit}>
         <div className="mb-4">
-          <label className="block text-light-pink text-sm font-bold mb-2">
+          <label className="block text-accent text-sm font-bold mb-2">
             Select Missing Child (Optional)
-            <span className="text-xs font-normal text-light-pink/70 ml-2">
+            <span className="text-xs font-normal text-accent/70 ml-2">
               - Select if reporting an existing missing child as found
             </span>
           </label>
@@ -180,8 +200,8 @@ const ReportFound = () => {
             ))}
           </select>
           {selectedMissingChildId && (
-            <div className="mt-2 p-3 bg-pink/10 border border-pink/30 rounded text-sm text-light-pink">
-              <p className="font-semibold text-pink">Selected Missing Child:</p>
+            <div className="mt-2 p-3 bg-accent/10 border border-accent/30 rounded text-sm text-accent">
+              <p className="font-semibold text-accent">Selected Missing Child:</p>
               {(() => {
                 const selected = missingChildren.find(c => c.id === selectedMissingChildId);
                 return selected ? (
@@ -198,23 +218,27 @@ const ReportFound = () => {
           )}
         </div>
         <div className="mb-4">
-          <label className="block text-light-pink text-sm font-bold mb-2">Photo</label>
-          <input type="file" onChange={(e) => setPhoto(e.target.files[0])} required className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline glowing-border-input" />
+          <label className="block text-accent text-sm font-bold mb-2">Photo</label>
+          <input type="file" onChange={(e) => setPhoto(e.target.files[0])} className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline glowing-border-input" />
+          {formErrors.photo && <p className="text-xs text-red-400 mt-1">{formErrors.photo}</p>}
         </div>
         <div className="mb-4">
-          <label className="block text-light-pink text-sm font-bold mb-2">Current Location</label>
+          <label className="block text-accent text-sm font-bold mb-2">Current Location</label>
           <input type="text" value={currentLocation} onChange={(e) => setCurrentLocation(e.target.value)} required className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline glowing-border-input" />
+          {formErrors.currentLocation && <p className="text-xs text-red-400 mt-1">{formErrors.currentLocation}</p>}
         </div>
         <div className="mb-4">
-          <label className="block text-light-pink text-sm font-bold mb-2">Description</label>
+          <label className="block text-accent text-sm font-bold mb-2">Description</label>
           <textarea value={description} onChange={(e) => setDescription(e.target.value)} required className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline glowing-border-input" />
+          {formErrors.description && <p className="text-xs text-red-400 mt-1">{formErrors.description}</p>}
         </div>
         <div className="mb-4">
-          <label className="block text-light-pink text-sm font-bold mb-2">Your Contact (Optional)</label>
+          <label className="block text-accent text-sm font-bold mb-2">Your Contact (Optional)</label>
           <input type="text" value={reporterContact} onChange={(e) => setReporterContact(e.target.value)} className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline glowing-border-input" />
+          {formErrors.reporterContact && <p className="text-xs text-red-400 mt-1">{formErrors.reporterContact}</p>}
         </div>
         <button
-          className="bg-pink text-dark-blue font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline hover:bg-peach disabled:opacity-50 disabled:cursor-not-allowed"
+          className="bg-accent text-dark-blue font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline hover:bg-accent disabled:opacity-50 disabled:cursor-not-allowed"
           type="submit"
           disabled={loading}
         >

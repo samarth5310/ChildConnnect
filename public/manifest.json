@@ -1,55 +1,25 @@
 {
   "short_name": "ChildConnect",
   "name": "ChildConnect - Missing Child Recovery Platform",
-  "description": "Help find missing children. Report missing children, view cases, and contribute to reuniting families.",
   "icons": [
-    {
-      "src": "logo192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "logo512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
     {
       "src": "favicon.ico",
       "sizes": "64x64 32x32 24x24 16x16",
       "type": "image/x-icon"
+    },
+    {
+      "src": "logo192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
+      "sizes": "512x512"
     }
   ],
-  "start_url": "/",
-  "scope": "/",
+  "start_url": ".",
   "display": "standalone",
-  "orientation": "portrait-primary",
   "theme_color": "#080808",
-  "background_color": "#080808",
-  "categories": ["safety", "social", "utilities"],
-  "prefer_related_applications": false,
-  "shortcuts": [
-    {
-      "name": "Report Missing",
-      "short_name": "Report",
-      "description": "Report a missing child",
-      "url": "/report-missing",
-      "icons": [{ "src": "logo192.png", "sizes": "192x192" }]
-    },
-    {
-      "name": "Gallery",
-      "short_name": "Gallery",
-      "description": "View missing children cases",
-      "url": "/gallery",
-      "icons": [{ "src": "logo192.png", "sizes": "192x192" }]
-    },
-    {
-      "name": "Emergency",
-      "short_name": "Emergency",
-      "description": "Emergency contacts",
-      "url": "/emergency-contacts",
-      "icons": [{ "src": "logo192.png", "sizes": "192x192" }]
-    }
-  ]
+  "background_color": "#080808"
 }
